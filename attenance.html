@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Attendance Tracker</title>
+    <!-- Modern font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Attendance Tracker</h1>
+            <p>Manage student attendance efficiently</p>
+        </header>
+
+        <div class="dashboard">
+            <!-- Add Student Section -->
+            <div class="glass-panel section">
+                <h2>Add Student</h2>
+                <div class="input-group">
+                    <input type="text" id="studentName" placeholder="Enter student name">
+                    <button id="addStudentBtn" class="btn primary">Add</button>
+                </div>
+            </div>
+
+            <!-- Mark Attendance Section -->
+            <div class="glass-panel section">
+                <h2>Mark Attendance</h2>
+                <div class="input-group">
+                    <input type="date" id="attendanceDate">
+                </div>
+                <div id="attendanceList" class="attendance-list">
+                    <!-- Students will be dynamically injected here -->
+                    <p class="empty-state">No students added yet.</p>
+                </div>
+                <button id="saveAttendanceBtn" class="btn success"
+                    style="display: none; width: 100%; margin-top: 15px;">Save Attendance</button>
+            </div>
+
+            <!-- View Records Section -->
+            <div class="glass-panel section records-section">
+                <h2>Attendance Records</h2>
+                <div class="table-responsive">
+                    <table id="recordsTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Total Classes</th>
+                                <th>Attended</th>
+                                <th>Percentage</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recordsBody">
+                            <!-- Records will be dynamically injected here -->
+                            <tr>
+                                <td colspan="5" class="empty-state" style="text-align: center;">No records available.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for viewing specific student details -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content glass-panel">
+            <span class="close-btn">&times;</span>
+            <h2 id="modalStudentName">Student Details</h2>
+            <ul id="modalRecordsList" class="modal-records">
+                <!-- Records injected here -->
+            </ul>
+        </div>
+    </div>
+
+    <!-- Logic -->
+    <script src="script.js"></script>
+</body>
+
+</html>
